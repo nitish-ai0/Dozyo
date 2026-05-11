@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, Users, Briefcase, Activity, Settings, 
   Bell, Search, ShieldCheck, CheckCircle2, XCircle, TrendingUp, 
-  Power, LogOut, ArrowRight, UserPlus
+  LogOut, UserPlus
 } from 'lucide-react';
 import './AdminDashboard.css';
 
@@ -11,14 +11,14 @@ const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState('overview');
   const navigate = useNavigate();
 
-  const [users, setUsers] = useState([
+  const [users] = useState([
     { id: 1, name: 'Anita Sharma', role: 'Customer', status: 'Active', joined: 'Oct 12, 2025' },
     { id: 2, name: 'Rajesh Kumar', role: 'Professional', status: 'Active', joined: 'Sep 05, 2025' },
     { id: 3, name: 'Vikram Patel', role: 'Professional', status: 'Pending Review', joined: 'Today' },
     { id: 4, name: 'Priya Desai', role: 'Customer', status: 'Inactive', joined: 'Jan 22, 2024' }
   ]);
 
-  const [services, setServices] = useState([
+  const [services] = useState([
     { id: 101, name: 'Advanced Pipe Installation', vendor: 'Rajesh Kumar', category: 'Plumbing', status: 'Pending Review' },
     { id: 102, name: 'Home Deep Cleaning', vendor: 'CleanCo', category: 'Cleaning', status: 'Active' },
     { id: 103, name: 'Full House Wiring', vendor: 'Electric Pros', category: 'Electrician', status: 'Active' }

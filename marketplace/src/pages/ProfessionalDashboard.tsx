@@ -14,7 +14,7 @@ const ProfessionalDashboard = () => {
   const [earningsTimeframe, setEarningsTimeframe] = useState('This Week');
   const [scheduleView, setScheduleView] = useState('Today');
   
-  const [myServices, setMyServices] = useState([
+  const [myServices] = useState([
     { id: 1, category: 'Plumbing', name: 'Pipe Leak Repair', price: '₹450', active: true },
     { id: 2, category: 'Plumbing', name: 'Water Heater Fix', price: '₹800', active: true },
     { id: 3, category: 'Plumbing', name: 'Kitchen Sink Unclog', price: '₹350', active: true },
