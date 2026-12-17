@@ -1,11 +1,16 @@
-const express = require('express');
-const router = express.Router();
-const { createBooking, getMyBookings, getProBookings, updateBookingStatus } = require('../controllers/bookingController');
+const router = require('express').Router();
+const bookings = require('../controllers/bookingController');
 const { protect, authorize } = require('../middleware/authMiddleware');
-
-router.route('/').post(protect, createBooking);
-router.route('/mybookings').get(protect, getMyBookings);
-router.route('/pro').get(protect, authorize('professional', 'admin'), getProBookings);
-router.route('/:id/status').put(protect, authorize('professional', 'admin'), updateBookingStatus);
-
+router.use(protect);
+router.post('/', authorize('customer'), bookings.createBooking);
+router.post('/preview', authorize('customer'), bookings.preview);
+router.get('/mybookings', bookings.getMyBookings);
+router.get('/pro', authorize('professional', 'admin'), bookings.getProBookings);
+router.put('/:id/assign', authorize('admin'), bookings.assign);
+router.put(
+  '/:id/status',
+  authorize('professional', 'admin'),
+  bookings.updateBookingStatus,
+);
+router.put('/:id/cancel', authorize('customer'), bookings.cancel);
 module.exports = router;

@@ -1,80 +1,185 @@
-import { useParams, Link } from 'react-router-dom';
-import { trendingServices } from '../data/mockData';
-import { Star, CheckCircle, Clock } from 'lucide-react';
+import { optionsFor } from '../data/addons';
+import { useEffect, useState } from 'react';
+import { Link, useParams, useNavigate, useLocation } from 'react-router-dom';
+import { useShop, india, future, slots, money } from '../shop';
+import Summary from '../components/Summary';
+import Missing from './Missing';
 import './ServiceDetail.css';
-
-const ServiceDetail = () => {
-  const { id } = useParams();
-  const service = trendingServices.find(s => s.id === id) || trendingServices[0];
-
+export default function ServiceDetail() {
+  const { id: routeId } = useParams(),
+    id = routeId === 'plumbing' ? 's-pl-1' : routeId,
+    navigate = useNavigate(),
+    { search, state } = useLocation();
+  const { services, cart, setCart, direct, setDirect, loading } = useShop();
+  const s = services.find((x) => x.id === id);
+  const [now, tick] = useState(() => india());
+  useEffect(() => {
+    const timer = setInterval(() => tick(india()), 15000);
+    return () => clearInterval(timer);
+  }, []);
+  const index = state?.line;
+  const editing = Number.isInteger(index) && cart[index]?.id === id;
+  const saved = editing
+    ? cart[index]
+    : [...direct, ...cart].find((x) => x.id === id);
+  const [date, setDate] = useState(saved?.date || now.slice(0, 10)),
+    [slot, setSlot] = useState(saved?.slot || ''),
+    [extras, setExtras] = useState<string[]>(saved?.extras || []),
+    [message, report] = useState('');
+  if (loading) return null;
+  if (!s) return <Missing />;
+  const item = { id: s.id, date, slot, extras, qty: 1 };
+  function book(basket: boolean) {
+    if (!future(date, slot)) {
+      report('Choose a future time.');
+      return;
+    }
+    if (basket) {
+      if (editing) {
+        setCart(
+          cart.map((x, i) => (i === index ? { ...item, qty: x.qty } : x)),
+        );
+        navigate('/cart', { replace: true });
+        return;
+      }
+      const match = cart.find(
+        (x) =>
+          x.id === id &&
+          x.date === date &&
+          x.slot === slot &&
+          x.extras.length === extras.length &&
+          extras.every((name) => x.extras.includes(name)),
+      );
+      if (match?.qty === 99) {
+        report('Maximum quantity reached.');
+        return;
+      }
+      setCart(
+        match
+          ? cart.map((x) => (x === match ? { ...x, qty: x.qty + 1 } : x))
+          : [...cart, item],
+      );
+    } else setDirect([item]);
+    navigate(basket ? '/cart' : '/checkout?direct=1');
+  }
   return (
     <div className="container section-padding">
-      <div className="breadcrumb text-muted mb-4">
-        <Link to="/">Home</Link> / <Link to="/services">Services</Link> / <span className="text-main">{service.title}</span>
-      </div>
-
+      <meta property="og:title" content={s.title} />
+      <meta property="og:description" content={s.description} />
+      <Link to={'/services' + search}>← Services</Link>
       <div className="detail-grid">
-        <div className="detail-main">
-          <img src={service.image} alt={service.title} className="detail-hero-img" />
-          
-          <div className="detail-section mt-6">
-            <h1 className="fw-bold" style={{fontSize: '2.5rem', marginBottom: '1rem'}}>{service.title}</h1>
-            <div className="d-flex align-center gap-4 mb-4">
-              <div className="d-flex align-center gap-2">
-                <Star size={20} className="text-primary" fill="currentColor"/>
-                <span className="fw-bold">{service.rating}</span>
-                <span className="text-muted">({service.reviews} Reviews)</span>
-              </div>
-              <div className="d-flex align-center gap-2 text-muted">
-                <Clock size={18} />
-                <span>45-60 mins</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="detail-section mt-6">
-            <h3 className="section-subtitle">What's included in this service?</h3>
-            <ul className="inclusion-list mt-4">
-              <li><CheckCircle size={18} className="text-primary"/> Comprehensive cleaning/setup of the unit</li>
-              <li><CheckCircle size={18} className="text-primary"/> Post-service cleanup and hygiene check</li>
-              <li><CheckCircle size={18} className="text-primary"/> 30-day service guarantee</li>
-            </ul>
-          </div>
+        <div className="stack">
+          <img className="detail-hero-img" src={s.image} alt={s.title} />
+          <h1>{s.title}</h1>
+          <p>{s.description}</p>
+          <p>
+            {s.reviews
+              ? s.rating + ' ★ · ' + s.reviews + ' reviews'
+              : 'No reviews yet'}{' '}
+            {s.duration}
+          </p>
+          <details>
+            <summary>Are extra parts included?</summary>Only the items listed in
+            the service description or selected separately are included in this
+            estimate.
+          </details>
+          <button
+            className="btn btn-outline"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(
+                  location.origin + location.pathname,
+                );
+                report('Link copied');
+              } catch {
+                report(location.href);
+              }
+            }}
+          >
+            Copy share link
+          </button>
+          {services
+            .filter((x) => x.category === s.category && x.id !== id)
+            .map((x) => (
+              <Link key={x.id} to={'/services/' + x.id}>
+                Related · {x.title}
+              </Link>
+            ))}
         </div>
-
-        <div className="detail-sidebar">
-          <div className="booking-card card">
-            <h3 className="fw-semibold mb-2">Book Service</h3>
-            <div className="price-tag mb-4">
-              <span className="amount">₹{service.price}</span>
-            </div>
-            
-            <div className="mb-4">
-              <label className="fw-medium d-block mb-2">Select Date</label>
-              <input type="date" className="input" />
-            </div>
-
-            <div className="mb-4">
-              <label className="fw-medium d-block mb-2">Select Time</label>
-              <select className="input">
-                <option>09:00 AM - 10:00 AM</option>
-                <option>11:00 AM - 12:00 PM</option>
-                <option>02:00 PM - 03:00 PM</option>
+        <aside>
+          <form
+            className="card booking-card stack"
+            onSubmit={(e) => {
+              e.preventDefault();
+              book(false);
+            }}
+          >
+            <strong>Base service {money(s.price)}</strong>
+            {optionsFor(s.id).map((o) => (
+              <label key={o.name}>
+                <input
+                  type="checkbox"
+                  checked={extras.includes(o.name)}
+                  onChange={(e) =>
+                    setExtras(
+                      e.target.checked
+                        ? [...extras, o.name]
+                        : extras.filter((name) => name !== o.name),
+                    )
+                  }
+                />{' '}
+                {o.name} +{money(o.price)}
+              </label>
+            ))}
+            <label>
+              Date (IST)
+              <input
+                className="input"
+                type="date"
+                min={now.slice(0, 10)}
+                value={date}
+                onChange={(e) => {
+                  setDate(e.target.value);
+                  setSlot('');
+                }}
+                required
+              />
+            </label>
+            <label>
+              Time (IST)
+              <select
+                className="input"
+                required
+                value={slot}
+                onChange={(e) => setSlot(e.target.value)}
+              >
+                <option value="">Choose time</option>
+                {slots.map((t) => (
+                  <option key={t} disabled={!future(date, t, now)}>
+                    {t}
+                  </option>
+                ))}
               </select>
-            </div>
-
-            <Link to="/checkout" className="btn btn-primary d-flex" style={{width: '100%', padding: '1rem'}}>
-              Continue to Book
-            </Link>
-            
-            <p className="text-center text-muted mt-4" style={{fontSize: '0.85rem'}}>
-              You won't be charged yet
-            </p>
-          </div>
-        </div>
+            </label>
+            <Summary items={[item]} />
+            <button
+              className="btn btn-primary"
+              disabled={!future(date, slot, now)}
+            >
+              Book now
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline"
+              disabled={!future(date, slot, now)}
+              onClick={() => book(true)}
+            >
+              {editing ? 'Update cart' : 'Add to cart'}
+            </button>
+            <div role="status">{message}</div>
+          </form>
+        </aside>
       </div>
     </div>
   );
-};
-
-export default ServiceDetail;
+}

@@ -1,9 +1,12 @@
-const express = require('express');
-const router = express.Router();
-const { getServices, getServiceById, createService } = require('../controllers/serviceController');
+const router = require('express').Router();
+const {
+  getServices,
+  getServiceById,
+  createService,
+} = require('../controllers/serviceController');
 const { protect, authorize } = require('../middleware/authMiddleware');
-
-router.route('/').get(getServices).post(protect, authorize('admin', 'professional'), createService);
-router.route('/:id').get(getServiceById);
-
+router.get('/', getServices);
+router.get('/search', getServices);
+router.post('/', protect, authorize('admin'), createService);
+router.get('/:id', getServiceById);
 module.exports = router;

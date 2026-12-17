@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin-dashboard
+Disallow: /pro-dashboard
+Disallow: /checkout
+Disallow: /profile
+Disallow: /dashboard
+Disallow: /cart
+Sitemap: https://dozyoin.vercel.app/sitemap.xml
