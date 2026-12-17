@@ -23,6 +23,8 @@ const ProfessionalDashboard = () => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
+    sessionStorage.removeItem('authToken');
+    sessionStorage.removeItem('authRole');
     // Clear any authentication tokens/data here
     localStorage.removeItem('userRole');
     navigate('/auth');
@@ -83,7 +85,7 @@ const ProfessionalDashboard = () => {
     if (req) {
       setRequests(requests.filter(r => r.id !== reqId));
       setSchedule([...schedule, {
-        id: Date.now(),
+        id: -req.id,
         title: req.service,
         time: req.time.split(',')[1]?.trim() || req.time,
         location: req.location.split('(')[0].trim(),
@@ -221,7 +223,7 @@ const ProfessionalDashboard = () => {
                       <h4>{job.title}</h4>
                       <p><MapPin size={14}/> {job.location}</p>
                     </div>
-                    <button className={`btn-call ${job.status !== 'In Progress' ? 'outline' : ''}`}>
+                    <button disabled title="Unavailable in preview" className={`btn-call ${job.status !== 'In Progress' ? 'outline' : ''}`}>
                       <Phone size={16}/>
                     </button>
                   </div>
@@ -299,7 +301,7 @@ const ProfessionalDashboard = () => {
             <option>Tomorrow</option>
             <option>This Week</option>
           </select>
-          <button className="btn-outline">Download PDF</button>
+          <button disabled title="Unavailable in preview" className="btn-outline">Download PDF</button>
         </div>
       </div>
 
@@ -324,8 +326,8 @@ const ProfessionalDashboard = () => {
                       <p className="mt-2"><MapPin size={16}/> {job.location}</p>
                     </div>
                     <div className="d-flex gap-2">
-                       <button className={`btn-call outline`}><MapPin size={16}/></button>
-                       <button className={`btn-call ${job.status !== 'In Progress' ? 'outline' : ''}`}><Phone size={16}/></button>
+                       <button disabled title="Unavailable in preview" className={`btn-call outline`}><MapPin size={16}/></button>
+                       <button disabled title="Unavailable in preview" className={`btn-call ${job.status !== 'In Progress' ? 'outline' : ''}`}><Phone size={16}/></button>
                     </div>
                   </div>
                 </div>
@@ -341,7 +343,7 @@ const ProfessionalDashboard = () => {
     <div className="tab-page fade-in">
       <div className="section-header mb-6">
         <h1 className="welcome-title">Earnings & Revenue</h1>
-        <button className="btn-primary"><Wallet size={18} className="mr-2"/> Withdraw Funds</button>
+        <button disabled title="Unavailable in preview" className="btn-primary"><Wallet size={18} className="mr-2"/> Withdraw Funds</button>
       </div>
 
       <div className="stats-row mb-6">
@@ -461,7 +463,7 @@ const ProfessionalDashboard = () => {
                <div className="profile-edit-header mb-8">
                   <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&q=80&w=100" alt="Rajesh" className="profile-edit-img" />
                   <div>
-                    <button className="btn-outline btn-sm mb-2">Change Photo</button>
+                    <button disabled title="Unavailable in preview" className="btn-outline btn-sm mb-2">Change Photo</button>
                     <p className="text-muted text-sm">JPG, GIF or PNG. Max size of 800K</p>
                   </div>
                </div>
@@ -469,28 +471,28 @@ const ProfessionalDashboard = () => {
                <form className="settings-form">
                   <div className="form-group">
                     <label>Full Name</label>
-                    <input type="text" className="form-control" defaultValue="Rajesh Kumar" />
+                    <input disabled title="Unavailable in preview" type="text" className="form-control" defaultValue="Rajesh Kumar" />
                   </div>
                   <div className="form-group">
                     <label>Email Address</label>
-                    <input type="email" className="form-control" defaultValue="rajesh.pro@example.com" />
+                    <input disabled title="Unavailable in preview" type="email" className="form-control" defaultValue="rajesh.pro@example.com" />
                   </div>
                   <div className="form-group">
                     <label>Phone Number</label>
-                    <input type="text" className="form-control" defaultValue="+91 98765 43210" />
+                    <input disabled title="Unavailable in preview" type="text" className="form-control" defaultValue="+91 98765 43210" />
                   </div>
                   <div className="form-group">
                     <label>Service Area / City</label>
-                    <input type="text" className="form-control" defaultValue="Mumbai, MH" />
+                    <input disabled title="Unavailable in preview" type="text" className="form-control" defaultValue="Mumbai, MH" />
                   </div>
                   <div className="form-group full-width">
                     <label>Professional Bio</label>
-                    <textarea className="form-control" rows={4} defaultValue="Expert plumber with 10+ years of experience in residential and commercial pipe fitting, leak repair, and water heater installations."></textarea>
+                    <textarea disabled className="form-control" rows={4} defaultValue="Expert plumber with 10+ years of experience in residential and commercial pipe fitting, leak repair, and water heater installations."></textarea>
                   </div>
 
                   <div className="form-actions mt-6">
-                    <button type="button" className="btn-primary d-flex align-center gap-2"><Save size={18}/> Save Changes</button>
-                    <button type="button" className="btn-outline">Cancel</button>
+                    <button disabled title="Unavailable in preview" type="button" className="btn-primary d-flex align-center gap-2"><Save size={18}/> Save Changes</button>
+                    <button disabled title="Unavailable in preview" type="button" className="btn-outline">Cancel</button>
                   </div>
                </form>
              </div>
@@ -503,14 +505,14 @@ const ProfessionalDashboard = () => {
                   <div className="form-group full-width">
                     <label>Working Hours</label>
                     <div style={{display: 'flex', gap: '1rem', alignItems: 'center'}}>
-                      <input type="time" className="form-control" style={{flex: 1}} defaultValue="09:00" />
+                      <input disabled title="Unavailable in preview" type="time" className="form-control" style={{flex: 1}} defaultValue="09:00" />
                       <span className="text-muted fw-bold">to</span>
-                      <input type="time" className="form-control" style={{flex: 1}} defaultValue="18:00" />
+                      <input disabled title="Unavailable in preview" type="time" className="form-control" style={{flex: 1}} defaultValue="18:00" />
                     </div>
                   </div>
                   <div className="form-group full-width" style={{marginTop: '1rem'}}>
                     <label>Service Radius (km): <span className="text-primary fw-bold">15 km</span></label>
-                    <input type="range" style={{width: '100%', marginTop: '0.5rem', accentColor: 'var(--primary)'}} min="1" max="50" defaultValue="15" />
+                    <input disabled title="Unavailable in preview" type="range" style={{width: '100%', marginTop: '0.5rem', accentColor: 'var(--primary)'}} min="1" max="50" defaultValue="15" />
                     <div style={{display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: '#64748b', marginTop: '0.25rem'}}>
                       <span>1 km</span>
                       <span>50 km</span>
@@ -518,14 +520,14 @@ const ProfessionalDashboard = () => {
                   </div>
                   <div className="form-group full-width" style={{marginTop: '1rem', gap: '1rem'}}>
                     <label style={{display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontSize: '1rem'}}>
-                      <input type="checkbox" defaultChecked style={{width: '18px', height: '18px', accentColor: 'var(--primary)'}} /> Auto-accept jobs from repeat customers
+                      <input disabled title="Unavailable in preview" type="checkbox" defaultChecked style={{width: '18px', height: '18px', accentColor: 'var(--primary)'}} /> Auto-accept jobs from repeat customers
                     </label>
                     <label style={{display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontSize: '1rem'}}>
-                      <input type="checkbox" defaultChecked style={{width: '18px', height: '18px', accentColor: 'var(--primary)'}} /> Receive SMS notifications for new requests
+                      <input disabled title="Unavailable in preview" type="checkbox" defaultChecked style={{width: '18px', height: '18px', accentColor: 'var(--primary)'}} /> Receive SMS notifications for new requests
                     </label>
                   </div>
                   <div className="form-actions mt-6">
-                    <button type="button" className="btn-primary d-flex align-center gap-2"><Save size={18}/> Save Preferences</button>
+                    <button disabled title="Unavailable in preview" type="button" className="btn-primary d-flex align-center gap-2"><Save size={18}/> Save Preferences</button>
                   </div>
                </form>
              </div>
@@ -537,23 +539,23 @@ const ProfessionalDashboard = () => {
                <form className="settings-form">
                   <div className="form-group full-width">
                     <label>Current Password</label>
-                    <input type="password" className="form-control" placeholder="••••••••" />
+                    <input disabled title="Unavailable in preview" type="password" className="form-control" placeholder="••••••••" />
                   </div>
                   <div className="form-group">
                     <label>New Password</label>
-                    <input type="password" className="form-control" placeholder="Enter new password" />
+                    <input disabled title="Unavailable in preview" type="password" className="form-control" placeholder="Enter new password" />
                   </div>
                   <div className="form-group">
                     <label>Confirm Password</label>
-                    <input type="password" className="form-control" placeholder="Confirm new password" />
+                    <input disabled title="Unavailable in preview" type="password" className="form-control" placeholder="Confirm new password" />
                   </div>
                   <div className="form-group full-width mt-4 pt-4" style={{borderTop: '1px solid #e2e8f0'}}>
                     <h4 className="fw-bold mb-2">Two-Factor Authentication</h4>
                     <p className="text-muted text-sm mb-4">Add an extra layer of security to your account. We'll send a code to your phone number when you sign in.</p>
-                    <button type="button" className="btn-outline">Enable 2FA via SMS</button>
+                    <button disabled title="Unavailable in preview" type="button" className="btn-outline">Enable 2FA via SMS</button>
                   </div>
                   <div className="form-actions mt-6">
-                    <button type="button" className="btn-primary d-flex align-center gap-2"><Save size={18}/> Update Password</button>
+                    <button disabled title="Unavailable in preview" type="button" className="btn-primary d-flex align-center gap-2"><Save size={18}/> Update Password</button>
                   </div>
                </form>
              </div>
@@ -576,7 +578,7 @@ const ProfessionalDashboard = () => {
                    <div>
                      <h4 className="fw-bold">FAQ & Knowledge Base</h4>
                      <p className="text-muted text-sm mt-1">Find answers to common questions about payouts, jobs, etc.</p>
-                     <button className="btn-text fw-bold mt-2" style={{color: 'var(--primary)'}}>Browse Articles →</button>
+                     <button disabled title="Unavailable in preview" className="btn-text fw-bold mt-2" style={{color: 'var(--primary)'}}>Browse Articles →</button>
                    </div>
                  </div>
                  <div className="glass-panel" style={{padding: '1.5rem', display: 'flex', alignItems: 'center', gap: '1rem', border: '1px solid #e2e8f0'}}>
@@ -584,7 +586,7 @@ const ProfessionalDashboard = () => {
                    <div>
                      <h4 className="fw-bold">Report an Issue</h4>
                      <p className="text-muted text-sm mt-1">Have a problem with a customer or a job?</p>
-                     <button className="btn-text fw-bold mt-2" style={{color: 'var(--primary)'}}>Submit Ticket →</button>
+                     <button disabled title="Unavailable in preview" className="btn-text fw-bold mt-2" style={{color: 'var(--primary)'}}>Submit Ticket →</button>
                    </div>
                  </div>
                </div>
@@ -599,7 +601,7 @@ const ProfessionalDashboard = () => {
     <div className="tab-page fade-in">
       <div className="section-header mb-6">
         <h1 className="welcome-title">My Service Listings</h1>
-        <button className="btn-primary"><Briefcase size={18} className="mr-2" style={{display: 'inline-block', verticalAlign: 'text-bottom'}} /> Add New Service</button>
+        <button disabled title="Unavailable in preview" className="btn-primary"><Briefcase size={18} className="mr-2" style={{display: 'inline-block', verticalAlign: 'text-bottom'}} /> Add New Service</button>
       </div>
 
       <div className="glass-panel p-6">
@@ -637,8 +639,8 @@ const ProfessionalDashboard = () => {
                   </span>
                 </td>
                 <td>
-                  <button className="btn-text text-primary fw-bold" style={{marginRight: '1.5rem'}}>Edit</button>
-                  <button className="btn-text fw-bold" style={{color: '#ef4444'}}>Remove</button>
+                  <button disabled title="Unavailable in preview" className="btn-text text-primary fw-bold" style={{marginRight: '1.5rem'}}>Edit</button>
+                  <button disabled title="Unavailable in preview" className="btn-text fw-bold" style={{color: '#ef4444'}}>Remove</button>
                 </td>
               </tr>
             ))}
@@ -651,7 +653,7 @@ const ProfessionalDashboard = () => {
   return (
     <div className="pro-web-wrapper">
       {/* Web Sidebar */}
-      <aside className="pro-web-sidebar">
+      <aside className="pro-web-sidebar"><p style={{padding:"1rem",background:"#e0f2fe",color:"#075985"}}>Preview only. Sample data and local actions. Disabled controls are unavailable.</p>
         <div className="pro-web-logo">
           <div className="logo-mark" style={{width: '32px', height: '32px', position: 'relative'}}><div className="logo-mark-inner"></div></div>
           <span>Dozyo Pro</span>
@@ -702,13 +704,13 @@ const ProfessionalDashboard = () => {
         <header className="pro-web-header">
           <div className="search-bar">
             <Search size={18} className="text-muted" />
-            <input type="text" placeholder="Search requests, customers..." />
+            <input disabled title="Unavailable in preview" type="text" placeholder="Search requests, customers..." />
           </div>
           <div className="header-actions">
             <div className={`global-status-badge ${isOnline ? 'online' : 'offline'}`}>
                <span className="status-dot"></span> {isOnline ? 'Accepting Jobs' : 'Offline Mode'}
             </div>
-            <button className="icon-btn"><Bell size={20} /><span className="badge-dot"></span></button>
+            <button disabled title="Unavailable in preview" className="icon-btn"><Bell size={20} /><span className="badge-dot"></span></button>
             <div className="user-profile">
               <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&q=80&w=100" alt="Rajesh" />
               <div className="user-info">

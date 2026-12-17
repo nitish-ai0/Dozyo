@@ -25,6 +25,8 @@ const AdminDashboard = () => {
   ]);
 
   const handleLogout = () => {
+    sessionStorage.removeItem('authToken');
+    sessionStorage.removeItem('authRole');
     localStorage.removeItem('userRole');
     navigate('/auth');
   };
@@ -124,7 +126,7 @@ const AdminDashboard = () => {
                <div className="icon-wrapper bg-purple"><ShieldCheck size={20} className="text-purple-600" /></div>
                <div className="action-content">
                  <h4>Resolve 3 reported issues</h4>
-                 <button className="btn-text text-primary text-sm mt-1">View Reports →</button>
+                 <button disabled title="Unavailable in preview" className="btn-text text-primary text-sm mt-1">View Reports →</button>
                </div>
             </div>
           </div>
@@ -140,9 +142,9 @@ const AdminDashboard = () => {
         <div className="d-flex gap-4">
           <div className="search-bar" style={{width: '300px', background: 'white', border: '1px solid #e2e8f0'}}>
              <Search size={18} className="text-muted" />
-             <input type="text" placeholder="Search users by name, email..." />
+             <input disabled title="Unavailable in preview" type="text" placeholder="Search users by name, email..." />
           </div>
-          <button className="btn-primary d-flex align-center gap-2"><UserPlus size={18}/> Add Admin</button>
+          <button disabled title="Unavailable in preview" className="btn-primary d-flex align-center gap-2"><UserPlus size={18}/> Add Admin</button>
         </div>
       </div>
 
@@ -169,8 +171,8 @@ const AdminDashboard = () => {
                 </td>
                 <td className="text-muted">{u.joined}</td>
                 <td>
-                  <button className="btn-text text-primary fw-bold mr-4">View</button>
-                  {u.status === 'Pending Review' && <button className="btn-text text-green-600 fw-bold">Approve</button>}
+                  <button disabled title="Unavailable in preview" className="btn-text text-primary fw-bold mr-4">View</button>
+                  {u.status === 'Pending Review' && <button disabled title="Unavailable in preview" className="btn-text text-green-600 fw-bold">Approve</button>}
                 </td>
               </tr>
             ))}
@@ -184,7 +186,7 @@ const AdminDashboard = () => {
     <div className="tab-page fade-in">
       <div className="section-header mb-6">
         <h1 className="welcome-title">Service & Listings</h1>
-        <button className="btn-outline">Manage Categories</button>
+        <button disabled title="Unavailable in preview" className="btn-outline">Manage Categories</button>
       </div>
 
       <div className="glass-panel p-0 overflow-hidden">
@@ -212,11 +214,11 @@ const AdminDashboard = () => {
                 <td>
                   {s.status === 'Pending Review' ? (
                     <>
-                      <button className="btn-text text-green-600 fw-bold mr-4"><CheckCircle2 size={16} className="inline mr-1" />Approve</button>
-                      <button className="btn-text text-red-500 fw-bold"><XCircle size={16} className="inline mr-1" />Reject</button>
+                      <button disabled title="Unavailable in preview" className="btn-text text-green-600 fw-bold mr-4"><CheckCircle2 size={16} className="inline mr-1" />Approve</button>
+                      <button disabled title="Unavailable in preview" className="btn-text text-red-500 fw-bold"><XCircle size={16} className="inline mr-1" />Reject</button>
                     </>
                   ) : (
-                    <button className="btn-text text-primary fw-bold">Edit</button>
+                    <button disabled title="Unavailable in preview" className="btn-text text-primary fw-bold">Edit</button>
                   )}
                 </td>
               </tr>
@@ -229,7 +231,7 @@ const AdminDashboard = () => {
 
   return (
     <div className="admin-wrapper">
-      <aside className="admin-sidebar">
+      <aside className="admin-sidebar"><p style={{padding:"1rem",background:"#e0f2fe",color:"#075985"}}>Preview only. Sample data and local actions. Disabled controls are unavailable.</p>
         <div className="admin-logo">
           <div className="logo-mark" style={{width: '32px', height: '32px', position: 'relative'}}><div className="logo-mark-inner"></div></div>
           <span>Dozyo Admin</span>
@@ -266,10 +268,10 @@ const AdminDashboard = () => {
         <header className="admin-header">
           <div className="search-bar">
             <Search size={18} className="text-muted" />
-            <input type="text" placeholder="Global search..." />
+            <input disabled title="Unavailable in preview" type="text" placeholder="Global search..." />
           </div>
           <div className="header-actions">
-            <button className="icon-btn"><Bell size={20} /><span className="badge-dot"></span></button>
+            <button disabled title="Unavailable in preview" className="icon-btn"><Bell size={20} /><span className="badge-dot"></span></button>
             <div className="user-profile">
               <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100" alt="Admin" />
               <div className="user-info">

@@ -11,39 +11,24 @@ const Footer = () => {
             Dozyo
           </Link>
           <p className="text-muted mt-2">
-            The premium home services platform. Book verified professionals for all your home needs.
+            The premium home services platform. Book verified professionals for
+            all your home needs.
           </p>
-        </div>
-        
-        <div className="footer-col">
-          <h4 className="footer-title">Company</h4>
-          <ul className="footer-links">
-            <li><Link to="/about">About Us</Link></li>
-            <li><Link to="/careers">Careers</Link></li>
-            <li><Link to="/contact">Contact</Link></li>
-            <li><Link to="/blog">Blog</Link></li>
-          </ul>
-        </div>
-        
-        <div className="footer-col">
-          <h4 className="footer-title">Legal</h4>
-          <ul className="footer-links">
-            <li><Link to="/privacy">Privacy Policy</Link></li>
-            <li><Link to="/terms">Terms of Service</Link></li>
-            <li><Link to="/cancellation">Cancellation Policy</Link></li>
-          </ul>
         </div>
 
         <div className="footer-col">
-          <h4 className="footer-title">Download App</h4>
-          <div className="app-buttons">
-            <button className="btn btn-outline app-btn">
-              App Store
-            </button>
-            <button className="btn btn-outline app-btn">
-              Google Play
-            </button>
-          </div>
+          <h4 className="footer-title">Explore</h4>
+          <ul className="footer-links">
+            <li>
+              <Link to="/services">All services</Link>
+            </li>
+            <li>
+              <Link to="/cart">My cart</Link>
+            </li>
+            <li>
+              <Link to="/profile">My account</Link>
+            </li>
+          </ul>
         </div>
       </div>
       <div className="footer-bottom">
